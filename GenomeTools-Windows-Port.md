@@ -11,3 +11,5 @@
 #endif
 ```
 and not the other way around.
+
+* most compatibility stuff should go into the compatibility module `core/compat.[ch]`
