@@ -2,7 +2,7 @@
   - bed_to_gff3
   - gff3_to_gtf
   - gtf_to_gff3
--gff3 
+- gff3 
   - validate
   - md5_to_id
   - id_to_md5
