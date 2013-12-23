@@ -1,0 +1,50 @@
+- convert
+  - bed_to_gff3
+  - gff3_to_gtf
+  - gtf_to_gff3
+-gff3 
+  - validate
+  - md5_to_id
+  - id_to_md5
+  - seqids
+  - interfeat
+  - chseqids
+  - merge
+  - mergefeat
+  - select
+  - uniq
+- encseq
+  - encode
+  - decode
+  - info
+  - check
+  - bench
+  - bitextract
+  - md5
+  - encseq2spm
+- ltr
+  - ltrharvest
+  - ltrdigest
+  - ltrclustering
+- featureindex
+  - create (was: mkfeatureindex)
+  - query (was: featureindex)
+- seq
+  - uniq
+  - to_fasta (was: convert)
+  - filter
+  - seqmutate
+  - order
+  - stat
+  - transform
+  - translate
+  - fingerprint
+  - shredder
+- reads
+  - read (was: readreads)
+  - simulate (was: simreads)
+- index
+  - suffixerator
+  - mkfmindex
+  - mmapandread
+  
