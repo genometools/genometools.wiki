@@ -21,7 +21,7 @@
   - bench
   - bitextract
   - md5
-  - encseq2spm
+  - encseq2spm (needs a better name IMHO)
 - ltr
   - ltrharvest
   - ltrdigest
