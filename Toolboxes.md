@@ -37,6 +37,7 @@
   - seqmutate
   - order
   - stat
+  - split (was: splitfasta)
   - transform
   - translate
   - fingerprint
