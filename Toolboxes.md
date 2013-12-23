@@ -49,4 +49,5 @@
   - suffixerator
   - mkfmindex
   - mmapandread
-  
+- sketch
+  - page
