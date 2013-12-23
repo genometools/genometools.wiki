@@ -3,6 +3,7 @@
   - gff3_to_gtf
   - gtf_to_gff3
 - gff3 
+  - stat
   - validate
   - md5_to_id
   - id_to_md5
