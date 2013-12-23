@@ -25,7 +25,7 @@
 - ltr
   - ltrharvest
   - ltrdigest
-  - ltrclustering
+  - group (was: ltrclustering)
 - featureindex
   - create (was: mkfeatureindex)
   - query (was: featureindex)
