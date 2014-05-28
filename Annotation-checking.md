@@ -57,11 +57,11 @@ It takes a definition formatted as above, written in a DSL based on [Lua](http:/
 
 ![Example call](https://dl.dropboxusercontent.com/u/18691017/speccall.png)
 
-(example run with example [specfile below](https://github.com/satta/genometools/blob/specstuff/testdata/testspec.lua) and the _Leishmania major_ sequence and annotation as input)
+(example run with example [specfile below](https://github.com/genometools/genometools/blob/master/testdata/testspec.lua) and the _Leishmania major_ sequence and annotation as input)
 
 Adding the `-v` option to the `gt speck` call will add extra output for each offending feature, including its source file and line number, as well as the details (location, error message) of the unmet expectations.
 
-In the specfiles, all methods defined in the [Lua API documentation](http://genometools.org/docs.html) can be used, as well as some [[additional convenience methods]] only available in this context. The code driving the checker and the DSL is written in C and reasonably fast. Notable exceptions are the expectation matchers (`should_be`, `should_match`, `should_be_larger_than`, ...) which are written in Lua to make it easier to extend them with new conditions to check for. Their [source](https://github.com/satta/genometools/blob/specstuff/gtdata/spec/speclib.lua) is stored in the `gtdata` directory.
+In the specfiles, all methods defined in the [Lua API documentation](http://genometools.org/docs.html) can be used, as well as some [[additional convenience methods]] only available in this context. The code driving the checker and the DSL is written in C and reasonably fast. Notable exceptions are the expectation matchers (`should_be`, `should_match`, `should_be_larger_than`, ...) which are written in Lua to make it easier to extend them with new conditions to check for. Their [source](https://github.com/genometools/genometools/blob/master/gtdata/spec/speclib.lua) is stored in the `gtdata` directory.
 
 ## Some definition examples:
 
