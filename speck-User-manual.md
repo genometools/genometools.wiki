@@ -156,12 +156,14 @@ Sequences (as given using the `-seqfile`, `-seqfiles` or `-regionmapping` parame
 
 Inline sequences (`##FASTA` directive) in GFF3 files are not supported. However, a GFF3 file with inline sequences can be split into annotation and sequence using:
 ```
-$ gt inlineseq_split -seqfile myfile.fasta -gff3file myfile.noseq.gff3 myfile.gff3
+$ GT_RETAINIDS=yes gt inlineseq_split -seqfile myfile.fasta -gff3file myfile.noseq.gff3 myfile.gff3
 ```
 which would split `myfile.gff3` with inline sequences into two files:
 
 - `myfile.fasta` containing only the sequences and 
 - `myfile.noseq.gff3` containing only the annotation. 
+
+The `GT_RETAINIDS=yes` makes sure that the original feature IDs in the input file are left untouched (as this is what many people want).
 
 ## Authoring specifications
 
