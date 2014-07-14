@@ -158,7 +158,10 @@ Inline sequences (`##FASTA` directive) in GFF3 files are not supported. However,
 ```
 $ gt inlineseq_split -seqfile myfile.fasta -gff3file myfile.noseq.gff3 myfile.gff3
 ```
-which would split `myfile.gff3` with inline sequences into `myfile.fasta` containing only the sequences and `myfile.noseq.gff3` containing only the annotation. 
+which would split `myfile.gff3` with inline sequences into two files:
+
+- `myfile.fasta` containing only the sequences and 
+- `myfile.noseq.gff3` containing only the annotation. 
 
 ## Authoring specifications
 
