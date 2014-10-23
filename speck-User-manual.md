@@ -120,6 +120,21 @@ The following options are supported:
 
     set file containing sequence-region to sequence file mapping (default: undefined)
 
+ - `-output` [html|json|text]
+
+    choose output format (HTML, JSON or text) (default: text)
+
+- `-typecheck` [so|sofa|...]
+
+    use an ontology given in an OBO file to validate parent-child
+    relationships.
+    If no argument is given, the sofa.obo file from the
+    `gtdata/obo_files` directory is used.
+    If an argument is given, it is used as an OBO filename.
+    In the case that such a file does not exist '.obo' is added to
+    the argument and loading the resulting filename from the
+    `gtdata/obo_files` directory is attempted.
+
  - `-o` [filename]
 
     redirect output to specified file (default: undefined)
