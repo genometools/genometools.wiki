@@ -124,7 +124,7 @@ The following options are supported:
 
     choose output format (HTML, JSON or text) (default: text)
 
-- `-typecheck` [so|sofa|...]
+ - `-typecheck` [so|sofa|...]
 
     use an ontology given in an OBO file to validate parent-child
     relationships.
