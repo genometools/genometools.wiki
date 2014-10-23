@@ -801,6 +801,22 @@ These methods are available for all node types.
 
  Returns the `attrib` attribute of `feature_node` as a string.
 
+ - `feature_node:children(attrib)`
+
+ Returns a Lua iterator enumerating all children of `feature_node` in a depth-first manner.
+
+ - `feature_node:children_of_type(type)`
+
+ Returns a Lua iterator enumerating all children of `feature_node` in a depth-first manner, if they are of type `type`.
+
+ - `feature_node:children_of_supertype(type)`
+
+ Returns a Lua iterator enumerating all children of `feature_node` in a depth-first manner, if they are a of a subtype of `type`.
+
+ - `feature_node:children_matching_type(type_pat)`
+
+ Returns a Lua iterator enumerating all children of `feature_node` in a depth-first manner, if their type matches the pattern `type_pat` .
+
  - `feature_node:get_exons()`
 
  Returns an array containing the exons of `feature_node`. 
