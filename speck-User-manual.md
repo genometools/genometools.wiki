@@ -120,7 +120,7 @@ The following options are supported:
 
     set file containing sequence-region to sequence file mapping (default: undefined)
 
- - `-output` [html|json|text]
+ - `-output` [html|json|text|statsonly]
 
     choose output format (HTML, JSON or text) (default: text)
 
@@ -133,7 +133,7 @@ The following options are supported:
     If an argument is given, it is used as an OBO filename.
     In the case that such a file does not exist '.obo' is added to
     the argument and loading the resulting filename from the
-    `gtdata/obo_files` directory is attempted.
+    `gtdata/obo_files` directory is attempted. (default: full SO)
 
  - `-o` [filename]
 
@@ -169,7 +169,7 @@ All _GenomeTools_ tools accepting GFF3 input also support gzip or bzip2 compress
 
 Sequences (as given using the `-seqfile`, `-seqfiles` or `-regionmapping` parameters) are accepted in FASTA, EMBL or GenBank format. Indexed and compressed copies of the sequence files will be created and placed alongside the original sequences when they are first accessed. This happens transparently, i.e. there is not a separate step required to be done by the user.
 
-Inline sequences (`##FASTA` directive) in GFF3 files are not supported. However, a GFF3 file with inline sequences can be split into annotation and sequence using:
+Inline sequences (`##FASTA` directive) in GFF3 files are not supported, separate files with sequences are needed. However, a GFF3 file with inline sequences can be split into separate annotation and sequence files using:
 ```
 $ GT_RETAINIDS=yes gt inlineseq_split -seqfile myfile.fasta -gff3file myfile.noseq.gff3 myfile.gff3
 ```
@@ -211,13 +211,7 @@ In a specification file, this would be represented as:
 ```lua
 describe.feature("gene", function(gene)
   it("contains at least one transcript", function()
-    expect(gene:has_child_of_type("mRNA")
-             or gene:has_child_of_type("tRNA")
-             or gene:has_child_of_type("snRNA")
-             or gene:has_child_of_type("snoRNA")
-             or gene:has_child_of_type("rRNA")
-             or gene:has_child_of_type("SLRNA")
-             or gene:has_child_of_type("ncRNA")).should_be(true)
+    expect(gene:has_child_of_supertype("transcript")).should_be(true)
   end)
 end)
 ```
@@ -241,16 +235,10 @@ end)
 defines a single aspect, easily identifiable by the leading `it`. It is idiomatic to word the aspect description in a way such that it finishes the answer started by this "it" given in the function call. The aspect is represented by another anonymous function, which (if required) extracts the necessary information from the node and defines `expectations`:
 
 ```lua
-expect(gene:has_child_of_type("mRNA")
-         or gene:has_child_of_type("tRNA")
-         or gene:has_child_of_type("snRNA")
-         or gene:has_child_of_type("snoRNA")
-         or gene:has_child_of_type("rRNA")
-         or gene:has_child_of_type("SLRNA")
-         or gene:has_child_of_type("ncRNA")).should_be(true)
+expect(gene:has_child_of_supertype("transcript")).should_be(true)
 ```
 
-In this example, the expression given to the `expect` function evaluates to `true` if the subgraph reachable from the gene contains a child feature of one of the given types. The expectation requires this expression to be equal to `true` and will fail if it is not, similar to an assertion in software development.
+In this example, the expression given to the `expect` function evaluates to `true` if the subgraph reachable from the gene contains a child feature which in the SO is defined as a kind of transcript (i.e. an mRNA, tRNA, rRNA, etc.). The expectation requires this expression to be equal to `true` and will fail if it is not, similar to an assertion in software development lingo.
 
 Aspects can contain multiple expectations. Likewise, multiple aspects can be defined for a type.
 
@@ -307,7 +295,7 @@ Some examples:
 describe.feature("gene", function(gene)
   it("contains all child features within its coordinates", function()
     local gene_rng = gene:get_range()
-    for child in gene:get_children() 
+    for child in gene:children() 
       local child_rng = child:get_range()
       expect(gene_rng:contains(child_rng)).should_be(true)
     end
