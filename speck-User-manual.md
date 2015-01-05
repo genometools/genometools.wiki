@@ -295,9 +295,8 @@ Some examples:
 describe.feature("gene", function(gene)
   it("contains all child features within its coordinates", function()
     local gene_rng = gene:get_range()
-    for child in gene:children() 
-      local child_rng = child:get_range()
-      expect(gene_rng:contains(child_rng)).should_be(true)
+    for child in gene:children() do
+      expect(gene_rng:contains(child:get_range())).should_be(true)
     end
   end)
 end)
@@ -317,6 +316,7 @@ while not(cur_child == nil) do
 end
 ...
 ```
+or just use the `gene:direct_children()` iterator.
 
 We already mentioned the `feature_node:has_child_of_type()` method, which return `true` or `false` depending on whether it was able to find a child with the given type:
 
