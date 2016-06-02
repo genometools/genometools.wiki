@@ -615,7 +615,8 @@ a mRNA feature
          KTLLDKYGDSSEASS matches pattern *
 ...
 ```
-One might think about implementing different, machine-readable output formats in the future, e.g. JSON, XML or the like, allowing to use the software as a web service in or another automated context.
+
+To make it easier to use speck as a web service in or another automated context, we also provide HTML, JSON and tabular (tab-separated) text output formats (using the `-output` option). Moreover, custom output drivers can be written with relatively little effort using a Lua-based templating system. As an example, one could start from the default coloured text output driver (https://github.com/genometools/genometools/blob/master/gtdata/spec/output_drivers/text) and adjust the output from there.
 
 ## Example
 
